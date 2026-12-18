@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Environment variables & credentials (NEVER commit secrets)
+.env
+.env.local
+kaggle.json
+
+# Datasets (NEVER commit raw or processed datasets)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.parquet
+*.feather
+*.xls
+*.xlsx
+*.zip
+*.7z
+
+# Keep structured report CSVs if tracked intentionally
+!reports/model_comparison.csv
+
+# Trained model binaries & artifacts
+models/*
+!models/.gitkeep
+*.pkl
+*.joblib
+*.xgb
+*.json
+!reports/*.json
+
+# Testing & linting
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
