@@ -1,0 +1,452 @@
+{
+  "credit": {
+    "status": "ok",
+    "dataset": "UCI Default of Credit Card Clients (Dataset 350)",
+    "n_rows": 30000,
+    "default_rate_wilson_95ci": {
+      "proportion": 0.2212,
+      "ci_low": 0.216539,
+      "ci_high": 0.225932,
+      "confidence": 0.95
+    },
+    "descriptive_limit_bal": {
+      "name": "LIMIT_BAL",
+      "n": 30000,
+      "missing_count": 0,
+      "mean": 167484.3227,
+      "std": 129747.6616,
+      "min": 10000.0,
+      "p25": 50000.0,
+      "median": 140000.0,
+      "p75": 240000.0,
+      "iqr": 190000.0,
+      "p95": 430000.0,
+      "p99": 500000.0,
+      "max": 1000000.0,
+      "skewness": 0.9928,
+      "excess_kurtosis": 0.536
+    },
+    "descriptive_bill_amt1": {
+      "name": "BILL_AMT1",
+      "n": 30000,
+      "missing_count": 0,
+      "mean": 51223.3309,
+      "std": 73635.8606,
+      "min": -165580.0,
+      "p25": 3558.75,
+      "median": 22381.5,
+      "p75": 67091.0,
+      "iqr": 63532.25,
+      "p95": 201203.05,
+      "p99": 350110.68,
+      "max": 964511.0,
+      "skewness": 2.6637,
+      "excess_kurtosis": 9.8045
+    },
+    "descriptive_pay_amt1": {
+      "name": "PAY_AMT1",
+      "n": 30000,
+      "missing_count": 0,
+      "mean": 5663.5805,
+      "std": 16563.2804,
+      "min": 0.0,
+      "p25": 1000.0,
+      "median": 2100.0,
+      "p75": 5006.0,
+      "iqr": 4006.0,
+      "p95": 18428.2,
+      "p99": 66522.18,
+      "max": 873552.0,
+      "skewness": 14.6676,
+      "excess_kurtosis": 415.1853
+    },
+    "hypothesis_tests": [
+      {
+        "test_family": "two_group_numeric",
+        "metric": "LIMIT_BAL",
+        "group_a": "Default",
+        "group_b": "Non-Default",
+        "null_hypothesis": "The distribution/mean of LIMIT_BAL is the same for Default and Non-Default.",
+        "alt_hypothesis": "The distribution/mean of LIMIT_BAL differs between Default and Non-Default.",
+        "sample_sizes": {
+          "Default": 6636,
+          "Non-Default": 23364
+        },
+        "means": {
+          "Default": 130109.6564,
+          "Non-Default": 178099.7261
+        },
+        "medians": {
+          "Default": 90000.0,
+          "Non-Default": 150000.0
+        },
+        "mean_diff_a_minus_b": -47990.0697,
+        "mean_diff_95pct_welch_ci": [
+          -51239.2286,
+          -44740.9107
+        ],
+        "assumptions": {
+          "skewness_Default": 1.3514,
+          "skewness_Non-Default": 0.9124,
+          "variance_ratio": 1.3015,
+          "heavily_skewed": true
+        },
+        "recommended_primary_test": "Mann-Whitney U",
+        "welch_t_test": {
+          "statistic": -28.9516,
+          "p_value": 3.3641002455114755e-178
+        },
+        "mann_whitney_u": {
+          "statistic": 59257217.5,
+          "p_value": 1.2255485818223303e-189
+        },
+        "effect_sizes": {
+          "cohens_d": -0.3743,
+          "cohens_d_magnitude": "small",
+          "rank_biserial_r": -0.2356,
+          "rank_biserial_magnitude": "small"
+        },
+        "p_value_primary": 1.2255485818223303e-189,
+        "reject_h0_unadjusted": true,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 1.2255485818223303e-189,
+          "holm_adjusted_p": 7.353291490933982e-189,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "two_group_numeric",
+        "metric": "util_ratio",
+        "group_a": "Default",
+        "group_b": "Non-Default",
+        "null_hypothesis": "The distribution/mean of util_ratio is the same for Default and Non-Default.",
+        "alt_hypothesis": "The distribution/mean of util_ratio differs between Default and Non-Default.",
+        "sample_sizes": {
+          "Default": 6636,
+          "Non-Default": 23364
+        },
+        "means": {
+          "Default": 0.4903,
+          "Non-Default": 0.4049
+        },
+        "medians": {
+          "Default": 0.4929,
+          "Non-Default": 0.2675
+        },
+        "mean_diff_a_minus_b": 0.0854,
+        "mean_diff_95pct_welch_ci": [
+          0.0741,
+          0.0967
+        ],
+        "assumptions": {
+          "skewness_Default": 0.3745,
+          "skewness_Non-Default": 0.958,
+          "variance_ratio": 1.0367,
+          "heavily_skewed": false
+        },
+        "recommended_primary_test": "Welch's t-test",
+        "welch_t_test": {
+          "statistic": 14.8304,
+          "p_value": 2.9178290021396163e-49
+        },
+        "mann_whitney_u": {
+          "statistic": 85389606.5,
+          "p_value": 1.2845764089980347e-36
+        },
+        "effect_sizes": {
+          "cohens_d": 0.2084,
+          "cohens_d_magnitude": "small",
+          "rank_biserial_r": 0.1015,
+          "rank_biserial_magnitude": "small"
+        },
+        "p_value_primary": 2.9178290021396163e-49,
+        "reject_h0_unadjusted": true,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 2.9178290021396163e-49,
+          "holm_adjusted_p": 1.1671316008558465e-48,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "two_group_numeric",
+        "metric": "PAY_AMT1",
+        "group_a": "Default",
+        "group_b": "Non-Default",
+        "null_hypothesis": "The distribution/mean of PAY_AMT1 is the same for Default and Non-Default.",
+        "alt_hypothesis": "The distribution/mean of PAY_AMT1 differs between Default and Non-Default.",
+        "sample_sizes": {
+          "Default": 6636,
+          "Non-Default": 23364
+        },
+        "means": {
+          "Default": 3397.0442,
+          "Non-Default": 6307.3374
+        },
+        "medians": {
+          "Default": 1636.0,
+          "Non-Default": 2459.5
+        },
+        "mean_diff_a_minus_b": -2910.2932,
+        "mean_diff_95pct_welch_ci": [
+          -3236.0256,
+          -2584.5608
+        ],
+        "assumptions": {
+          "skewness_Default": 14.7777,
+          "skewness_Non-Default": 13.9383,
+          "variance_ratio": 3.5626,
+          "heavily_skewed": true
+        },
+        "recommended_primary_test": "Mann-Whitney U",
+        "welch_t_test": {
+          "statistic": -17.5125,
+          "p_value": 3.545865445389793e-68
+        },
+        "mann_whitney_u": {
+          "statistic": 60262771.0,
+          "p_value": 4.616659199185981e-170
+        },
+        "effect_sizes": {
+          "cohens_d": -0.1762,
+          "cohens_d_magnitude": "negligible",
+          "rank_biserial_r": -0.2226,
+          "rank_biserial_magnitude": "small"
+        },
+        "p_value_primary": 4.616659199185981e-170,
+        "reject_h0_unadjusted": true,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 4.616659199185981e-170,
+          "holm_adjusted_p": 2.3083295995929908e-169,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "two_group_numeric",
+        "metric": "AGE",
+        "group_a": "Default",
+        "group_b": "Non-Default",
+        "null_hypothesis": "The distribution/mean of AGE is the same for Default and Non-Default.",
+        "alt_hypothesis": "The distribution/mean of AGE differs between Default and Non-Default.",
+        "sample_sizes": {
+          "Default": 6636,
+          "Non-Default": 23364
+        },
+        "means": {
+          "Default": 35.7257,
+          "Non-Default": 35.4173
+        },
+        "medians": {
+          "Default": 34.0,
+          "Non-Default": 34.0
+        },
+        "mean_diff_a_minus_b": 0.3085,
+        "mean_diff_95pct_welch_ci": [
+          0.0478,
+          0.5692
+        ],
+        "assumptions": {
+          "skewness_Default": 0.6647,
+          "skewness_Non-Default": 0.7515,
+          "variance_ratio": 1.1403,
+          "heavily_skewed": false
+        },
+        "recommended_primary_test": "Welch's t-test",
+        "welch_t_test": {
+          "statistic": 2.3195,
+          "p_value": 0.02038649025587465
+        },
+        "mann_whitney_u": {
+          "statistic": 78076624.5,
+          "p_value": 0.3725035434898616
+        },
+        "effect_sizes": {
+          "cohens_d": 0.0335,
+          "cohens_d_magnitude": "negligible",
+          "rank_biserial_r": 0.0072,
+          "rank_biserial_magnitude": "negligible"
+        },
+        "p_value_primary": 0.02038649025587465,
+        "reject_h0_unadjusted": true,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.02038649025587465,
+          "holm_adjusted_p": 0.02038649025587465,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "pay0_group",
+        "target": "default payment next month",
+        "null_hypothesis": "pay0_group and default payment next month are statistically independent.",
+        "alt_hypothesis": "pay0_group and default payment next month are associated (not independent).",
+        "table_shape": [
+          4,
+          2
+        ],
+        "n_observations": 30000,
+        "chi2_statistic": 4103.4445,
+        "degrees_of_freedom": 3,
+        "p_value_primary": 0.0,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 610.29,
+          "pct_cells_expected_lt_5": 0.0,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.3698,
+          "cramers_v_bias_corrected": 0.3697,
+          "magnitude": "medium"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.0,
+          "holm_adjusted_p": 0.0,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "EDUCATION_raw",
+        "target": "default payment next month",
+        "null_hypothesis": "EDUCATION_raw and default payment next month are statistically independent.",
+        "alt_hypothesis": "EDUCATION_raw and default payment next month are associated (not independent).",
+        "table_shape": [
+          7,
+          2
+        ],
+        "n_observations": 30000,
+        "chi2_statistic": 163.2166,
+        "degrees_of_freedom": 6,
+        "p_value_primary": 1.2332626245415605e-32,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 3.1,
+          "pct_cells_expected_lt_5": 7.14,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.0738,
+          "cramers_v_bias_corrected": 0.0724,
+          "magnitude": "negligible"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 1.2332626245415605e-32,
+          "holm_adjusted_p": 3.699787873624681e-32,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "MARRIAGE_raw",
+        "target": "default payment next month",
+        "null_hypothesis": "MARRIAGE_raw and default payment next month are statistically independent.",
+        "alt_hypothesis": "MARRIAGE_raw and default payment next month are associated (not independent).",
+        "table_shape": [
+          4,
+          2
+        ],
+        "n_observations": 30000,
+        "chi2_statistic": 35.6624,
+        "degrees_of_freedom": 3,
+        "p_value_primary": 8.825862457577375e-08,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 11.94,
+          "pct_cells_expected_lt_5": 0.0,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.0345,
+          "cramers_v_bias_corrected": 0.033,
+          "magnitude": "negligible"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 8.825862457577375e-08,
+          "holm_adjusted_p": 1.765172491515475e-07,
+          "reject_h0_holm": true
+        }
+      }
+    ],
+    "correlations_vs_target": [
+      {
+        "feature": "PAY_0",
+        "n_pairs": 30000,
+        "pearson_r": 0.3248,
+        "pearson_p": 0.0,
+        "spearman_rho": 0.2922,
+        "spearman_p": 0.0,
+        "spearman_magnitude": "small"
+      },
+      {
+        "feature": "PAY_2",
+        "n_pairs": 30000,
+        "pearson_r": 0.2636,
+        "pearson_p": 0.0,
+        "spearman_rho": 0.2169,
+        "spearman_p": 0.0,
+        "spearman_magnitude": "small"
+      },
+      {
+        "feature": "PAY_3",
+        "n_pairs": 30000,
+        "pearson_r": 0.2353,
+        "pearson_p": 0.0,
+        "spearman_rho": 0.1948,
+        "spearman_p": 2.8241927197890777e-254,
+        "spearman_magnitude": "small"
+      },
+      {
+        "feature": "LIMIT_BAL",
+        "n_pairs": 30000,
+        "pearson_r": -0.1535,
+        "pearson_p": 1.3022439532596126e-157,
+        "spearman_rho": -0.1696,
+        "spearman_p": 2.22795086255373e-192,
+        "spearman_magnitude": "small"
+      },
+      {
+        "feature": "PAY_AMT1",
+        "n_pairs": 30000,
+        "pearson_r": -0.0729,
+        "pearson_p": 1.146487614223758e-36,
+        "spearman_rho": -0.1605,
+        "spearman_p": 2.959043617871913e-172,
+        "spearman_magnitude": "small"
+      },
+      {
+        "feature": "util_ratio",
+        "n_pairs": 30000,
+        "pearson_r": 0.0862,
+        "pearson_p": 1.5126308863935673e-50,
+        "spearman_rho": 0.073,
+        "spearman_p": 1.0405016545397534e-36,
+        "spearman_magnitude": "negligible"
+      },
+      {
+        "feature": "BILL_AMT1",
+        "n_pairs": 30000,
+        "pearson_r": -0.0196,
+        "pearson_p": 0.0006673295491222342,
+        "spearman_rho": -0.0253,
+        "spearman_p": 1.1478959733272898e-05,
+        "spearman_magnitude": "negligible"
+      },
+      {
+        "feature": "AGE",
+        "n_pairs": 30000,
+        "pearson_r": 0.0139,
+        "pearson_p": 0.01613684589016537,
+        "spearman_rho": 0.0051,
+        "spearman_p": 0.37251189686819275,
+        "spearman_magnitude": "negligible"
+      }
+    ]
+  }
+}

@@ -394,7 +394,17 @@ def predict_fraud_transaction(
 
     agg: FraudTrainFittedAggregator = joblib.load(models_dir / "fraud_aggregator.joblib")
     fe = agg.transform(engineer_fraud_features(raw_df))
-    X = fe[FRAUD_ALL_MODEL_COLS]
+
+    # Respect exact trained feature list & column order (incl. promoted V* features)
+    expected_num = metadata["models"].get(chosen, {}).get("n_v_features", 0)
+    if chosen == metadata.get("best_model_by_val_pr_auc") and expected_num > 0:
+        model_cols = list(metadata["numeric_features"]) + list(metadata["categorical_features"])
+    else:
+        model_cols = list(FRAUD_ALL_MODEL_COLS)
+    for col in model_cols:
+        if col not in fe.columns:
+            fe[col] = np.nan
+    X = fe[model_cols]
 
     artifact = joblib.load(models_dir / f"fraud_{chosen}.joblib")
     if chosen == "isolation_forest":

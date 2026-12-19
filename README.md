@@ -84,12 +84,23 @@ flowchart TD
 
 ---
 
-## 6. SQL Analytics (28 Documented Business Queries)
+## 6. SQL Analytics (28 Live-Verified Business Queries — PostgreSQL 18.4)
 
-PostgreSQL separates `fraud` and `credit` into isolated schemas ([sql/schema.sql](sql/schema.sql)), including a normalized long-format `credit.monthly_statements` table (6 rows per client with real `DATE` values `'2005-04-01'`–`'2005-09-01'`) for time-series window analytics.
+PostgreSQL separates `fraud` and `credit` into isolated schemas ([sql/schema.sql](sql/schema.sql)), loaded via chunked `COPY FROM STDIN`:
+- `fraud.transactions`: **590,540 rows** | `fraud.identities`: **144,233 rows** (`0` orphans)
+- `credit.clients`: **30,000 rows** | `credit.monthly_statements`: **180,000 normalized rows** (`2005-04-01`–`2005-09-01`)
+- **Live Execution Audit ([reports/postgresql_validation_report.md](reports/postgresql_validation_report.md)):** **`28 / 28` PASSED (`0` failed)** against local **PostgreSQL 18.4**.
 
 - **Fraud Suite ([sql/fraud_analysis.sql](sql/fraud_analysis.sql)):** `F01`–`F16` (16 queries)
 - **Credit Suite ([sql/credit_risk_analysis.sql](sql/credit_risk_analysis.sql)):** `C01`–`C12` (12 queries)
+
+**Highlighted Live Query Findings:**
+- **`F01`:** 590,540 tx | 20,663 fraud (**3.4990%**) | **\$79.74M** total | **\$3.08M** fraud (**3.8674%** dollar share).
+- **`F02`:** `ProductCD = C` has the highest **fraud rate (11.69%, 3.34× baseline)**, while `ProductCD = W` drives **\$2.05M (66.6%)** of total gross fraud dollars.
+- **`F08`:** Transactions **with** identity records (`24.42%`) show **7.85%** fraud vs **2.09%** without (**3.75×** higher).
+- **`C01`:** 30,000 clients | 6,636 default (**22.12%**) | **NT\$ 5.02B** total credit limit | **NT\$ 863.4M** defaulted limit (**17.18%** limit-weighted default rate).
+- **`C02`:** Undocumented `PAY_0 = 0` accounts represent **49.12%** of the portfolio (`12.81%` default); default spikes to **33.95%** at `1m` delay and **69.14%** at `2m` delay (**3.13×** baseline).
+- **`C08`:** Chronic delinquency exhibits a sharp dose-response curve: `0` delayed months → **11.71%**, `3` → **50.87%**, `6/6` → **70.32%**.
 
 Demonstrates `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `INNER JOIN`, `LEFT JOIN`, `CASE WHEN`, `NULLIF`, subqueries, CTEs, `ROW_NUMBER()`, `RANK()`, `NTILE()`, `LAG()`, `LEAD()`, rolling 7-day windows, `PERCENTILE_CONT`, conditional aggregation (`FILTER WHERE`), and date/time functions (`DATE_TRUNC`, `EXTRACT`, `TO_CHAR`).
 
@@ -135,21 +146,34 @@ ORDER BY transaction_day;
 
 ## 9. Machine Learning & Model Evaluation Results
 
-> **Strict Anti-Fabrication Policy:** This repository contains **zero fabricated or placeholder benchmark scores**. Run the training commands locally on the real datasets to populate `reports/fraud_model_comparison.csv`, `reports/credit_model_comparison.csv`, and `reports/model_comparison.csv`.
+> **Real Measured Results (Track A — IEEE-CIS, Post-Caveat-1 Upgrade):** Promoted **`exp5_full_413k_tuned_xgb_earlystop`** trained on **ALL 413,378 chronological training rows** + **80 train-selected non-redundant `V*` features** (`125` raw features total; native NaN handling; regularized XGBoost with validation early stopping, `best_iter=992`), evaluated **once** on the untouched future **88,581-row test set** (`3,083` actual fraud = `0.0348` random PR-AUC baseline). Earlier baseline comparison rows (`random_forest`, `decision_tree`, `logistic_regression`, `isolation_forest`) reflect the 200K core-feature benchmark; see [reports/fraud_experiments.md](reports/fraud_experiments.md) for the full controlled 7-experiment ablation (`exp0`–`exp6`).
 
-| Track | Model | Paradigm | Val PR-AUC | Test PR-AUC | Test ROC-AUC | Precision | Recall | F1 | FPR | FNR |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fraud (IEEE-CIS) | Logistic Regression | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Fraud (IEEE-CIS) | Decision Tree | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Fraud (IEEE-CIS) | Random Forest | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Fraud (IEEE-CIS) | XGBoost | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Fraud (IEEE-CIS) | Isolation Forest | Unsupervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Credit (UCI 350) | Logistic Regression | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Credit (UCI 350) | Decision Tree | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Credit (UCI 350) | Random Forest | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| Credit (UCI 350) | XGBoost | Supervised | *Pending run* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
+> **Real Measured Results (Track B — UCI 350):** Trained on **21,000** stratified rows (`train_default_rate = 22.1190%`), thresholds tuned strictly on **validation (4,500 rows)**, evaluated **once** on the untouched **4,500-row test set** (`test_default_rate = 22.1333%` random PR-AUC baseline). `SEX` excluded from predictive features.
 
-See [reports/evaluation_report.md](reports/evaluation_report.md) for the full evaluation recording template.
+| Track | Model | Paradigm | Val PR-AUC | Test PR-AUC | Test ROC-AUC | Thr (Val F1) | Precision | Recall | F1 | FPR | FNR |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fraud (IEEE-CIS) | **XGBoost (`413K + 80 V*`, tuned)** | Supervised | **0.5527** | **0.4922** | **0.8987** | 0.77 | 0.5219 | 0.4557 | 0.4866 | 0.0151 | 0.5443 |
+| Fraud (IEEE-CIS) | Random Forest (`200K`, core) | Supervised | 0.4743 | 0.4540 | 0.8795 | 0.65 | 0.5154 | 0.4661 | 0.4895 | 0.0158 | 0.5339 |
+| Fraud (IEEE-CIS) | Decision Tree (`200K`, core) | Supervised | 0.3408 | 0.3389 | 0.8280 | 0.90 | 0.4950 | 0.3701 | 0.4235 | 0.0136 | 0.6299 |
+| Fraud (IEEE-CIS) | Logistic Regression (`200K`, core) | Supervised | 0.3475 | 0.3241 | 0.8251 | 0.84 | 0.3846 | 0.3357 | 0.3585 | 0.0194 | 0.6643 |
+| Fraud (IEEE-CIS) | Isolation Forest (`200K`, core) | Unsupervised | 0.1053 | 0.0722 | 0.6859 | 0.72 | 0.0833 | 0.2160 | 0.1203 | 0.0857 | 0.7840 |
+| Credit (UCI 350) | **Random Forest** *(val best)* | Supervised | **0.5560** | 0.5561 | **0.7821** | 0.54 | 0.5362 | 0.5502 | 0.5431 | 0.1353 | 0.4498 |
+| Credit (UCI 350) | XGBoost | Supervised | 0.5534 | **0.5667** | **0.7821** | 0.54 | 0.5013 | 0.5853 | 0.5401 | 0.1655 | 0.4147 |
+| Credit (UCI 350) | Logistic Regression | Supervised | 0.5327 | 0.5245 | 0.7736 | 0.54 | 0.4825 | 0.5823 | 0.5278 | 0.1775 | 0.4177 |
+| Credit (UCI 350) | Decision Tree | Supervised | 0.5231 | 0.5292 | 0.7662 | 0.52 | 0.4970 | 0.5823 | 0.5363 | 0.1675 | 0.4177 |
+
+**Key Calibration Result (Track B — Selected Random Forest):**
+- Class-weighting shifted raw predicted probabilities upward (uncalibrated test **Brier = `0.1649`**, **ECE = `0.1643`**).
+- Sigmoid calibration (`CalibratedClassifierCV`, `cv=3` on train only) cut **Brier to `0.1348` (−18.3%)** and **ECE to `0.0139` (−91.5%)**.
+
+**Key Real Statistical Findings (`reports/fraud_stats.json`, N = 590,540; `reports/credit_stats.json`, N = 30,000):**
+- **Fraud overall rate:** **3.4990%** (20,663 fraud / 569,877 genuine; 95% Wilson CI `[3.4524%, 3.5462%]`).
+- **`TransactionAmt` skew lesson:** Mean is \$149.24 (fraud) vs. \$134.51 (genuine), so a naive Welch's *t*-test looks highly significant (*p* = `3.85e-19`). However, extreme skewness (`5.46` / `14.67`) makes **Mann–Whitney U** the appropriate primary test: ***p* = `0.2259`** (Holm *p* = `0.4518`, rank-biserial *r* = `-0.0049` negligible). On `log1p(TransactionAmt)`, Welch's *t*-test agrees (*p* = `0.2412`, Cohen's *d* = `-0.0097`).
+- **Large-N effect-size lesson:** `card4` yields Chi-square *p* = `1.45e-78` yet Cramér's *V* = **`0.0250` (negligible)**. In contrast, `ProductCD` (*V* = **`0.1684`**), `has_identity_record` (*V* = **`0.1345`**), and `card6` (*V* = **`0.1005`**) show meaningful associations (note: `card6` failed expected-count assumption `min_expected = 0.52` due to rare card categories).
+- **Credit default overall rate:** **22.1200%** (6,636 default / 23,364 non-default; 95% Wilson CI `[21.6539%, 22.5932%]`). Undocumented codes confirmed: `EDUCATION: [0, 5, 6]`, `MARRIAGE: [0]`, `PAY_0..6: [-2, 0]`.
+- **Strongest credit associations:** `pay0_group` (*V* = **`0.3698`**, medium), `LIMIT_BAL` (*r* = **`-0.2356`**), `PAY_AMT1` (*r* = **`-0.2226`**), `util_ratio` (*r* = **`0.1015`**); `AGE`/`EDUCATION`/`MARRIAGE` show negligible effect sizes (*r* = `0.0072`, *V* = `0.0738`, *V* = `0.0345`).
+
+See [reports/evaluation_report.md](reports/evaluation_report.md) for full details including XGBoost's `max_recall_at_fpr<=5%` operating point (`threshold=0.57` → `61.11%` test recall, `5.74%` test FPR).
 
 ---
 

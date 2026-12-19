@@ -1,0 +1,331 @@
+{
+  "fraud": {
+    "status": "ok",
+    "dataset": "IEEE-CIS Fraud Detection (Labeled Train Only)",
+    "n_rows": 590540,
+    "fraud_rate_wilson_95ci": {
+      "proportion": 0.03499,
+      "ci_low": 0.034524,
+      "ci_high": 0.035462,
+      "confidence": 0.95
+    },
+    "descriptive_transaction_amt_all": {
+      "name": "TransactionAmt_all",
+      "n": 590540,
+      "missing_count": 0,
+      "mean": 135.0272,
+      "std": 239.1625,
+      "min": 0.251,
+      "p25": 43.321,
+      "median": 68.769,
+      "p75": 125.0,
+      "iqr": 81.679,
+      "p95": 445.0,
+      "p99": 1104.0,
+      "max": 31937.391,
+      "skewness": 14.3745,
+      "excess_kurtosis": 1123.9474
+    },
+    "descriptive_transaction_amt_fraud": {
+      "name": "TransactionAmt_fraud",
+      "n": 20663,
+      "missing_count": 0,
+      "mean": 149.2448,
+      "std": 232.2122,
+      "min": 0.292,
+      "p25": 35.044,
+      "median": 75.0,
+      "p75": 161.0,
+      "iqr": 125.956,
+      "p95": 500.0,
+      "p99": 994.0,
+      "max": 5191.0,
+      "skewness": 5.4626,
+      "excess_kurtosis": 53.0762
+    },
+    "descriptive_transaction_amt_genuine": {
+      "name": "TransactionAmt_genuine",
+      "n": 569877,
+      "missing_count": 0,
+      "mean": 134.5117,
+      "std": 239.3951,
+      "min": 0.251,
+      "p25": 43.97,
+      "median": 68.5,
+      "p75": 120.0,
+      "iqr": 76.03,
+      "p95": 435.0,
+      "p99": 1104.0,
+      "max": 31937.391,
+      "skewness": 14.6719,
+      "excess_kurtosis": 1158.5609
+    },
+    "hypothesis_tests": [
+      {
+        "test_family": "two_group_numeric",
+        "metric": "TransactionAmt",
+        "group_a": "Fraud",
+        "group_b": "Genuine",
+        "null_hypothesis": "The distribution/mean of TransactionAmt is the same for Fraud and Genuine.",
+        "alt_hypothesis": "The distribution/mean of TransactionAmt differs between Fraud and Genuine.",
+        "sample_sizes": {
+          "Fraud": 20663,
+          "Genuine": 569877
+        },
+        "means": {
+          "Fraud": 149.2448,
+          "Genuine": 134.5117
+        },
+        "medians": {
+          "Fraud": 75.0,
+          "Genuine": 68.5
+        },
+        "mean_diff_a_minus_b": 14.7331,
+        "mean_diff_95pct_welch_ci": [
+          11.5063,
+          17.9599
+        ],
+        "assumptions": {
+          "skewness_Fraud": 5.4626,
+          "skewness_Genuine": 14.6719,
+          "variance_ratio": 1.0628,
+          "heavily_skewed": true
+        },
+        "recommended_primary_test": "Mann-Whitney U",
+        "welch_t_test": {
+          "statistic": 8.9494,
+          "p_value": 3.8460460756476948e-19
+        },
+        "mann_whitney_u": {
+          "statistic": 5858540820.5,
+          "p_value": 0.22590783497976064
+        },
+        "effect_sizes": {
+          "cohens_d": 0.0616,
+          "cohens_d_magnitude": "negligible",
+          "rank_biserial_r": -0.0049,
+          "rank_biserial_magnitude": "negligible"
+        },
+        "p_value_primary": 0.22590783497976064,
+        "reject_h0_unadjusted": false,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.22590783497976064,
+          "holm_adjusted_p": 0.45181566995952127,
+          "reject_h0_holm": false
+        }
+      },
+      {
+        "test_family": "two_group_numeric",
+        "metric": "log1p(TransactionAmt)",
+        "group_a": "Fraud",
+        "group_b": "Genuine",
+        "null_hypothesis": "The distribution/mean of log1p(TransactionAmt) is the same for Fraud and Genuine.",
+        "alt_hypothesis": "The distribution/mean of log1p(TransactionAmt) differs between Fraud and Genuine.",
+        "sample_sizes": {
+          "Fraud": 20663,
+          "Genuine": 569877
+        },
+        "means": {
+          "Fraud": 4.3742,
+          "Genuine": 4.3833
+        },
+        "medians": {
+          "Fraud": 4.3307,
+          "Genuine": 4.2413
+        },
+        "mean_diff_a_minus_b": -0.0091,
+        "mean_diff_95pct_welch_ci": [
+          -0.0244,
+          0.0061
+        ],
+        "assumptions": {
+          "skewness_Fraud": 0.1859,
+          "skewness_Genuine": 0.5061,
+          "variance_ratio": 1.4098,
+          "heavily_skewed": false
+        },
+        "recommended_primary_test": "Welch's t-test",
+        "welch_t_test": {
+          "statistic": -1.172,
+          "p_value": 0.2411916940247437
+        },
+        "mann_whitney_u": {
+          "statistic": 5858540820.5,
+          "p_value": 0.22590783497976064
+        },
+        "effect_sizes": {
+          "cohens_d": -0.0097,
+          "cohens_d_magnitude": "negligible",
+          "rank_biserial_r": -0.0049,
+          "rank_biserial_magnitude": "negligible"
+        },
+        "p_value_primary": 0.2411916940247437,
+        "reject_h0_unadjusted": false,
+        "causation_note": "Statistical difference indicates association only, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.2411916940247437,
+          "holm_adjusted_p": 0.45181566995952127,
+          "reject_h0_holm": false
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "ProductCD",
+        "target": "isFraud",
+        "null_hypothesis": "ProductCD and isFraud are statistically independent.",
+        "alt_hypothesis": "ProductCD and isFraud are associated (not independent).",
+        "table_shape": [
+          5,
+          2
+        ],
+        "n_observations": 590540,
+        "chi2_statistic": 16742.1715,
+        "degrees_of_freedom": 4,
+        "p_value_primary": 0.0,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 406.86,
+          "pct_cells_expected_lt_5": 0.0,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.1684,
+          "cramers_v_bias_corrected": 0.1684,
+          "magnitude": "small"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.0,
+          "holm_adjusted_p": 0.0,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "card4",
+        "target": "isFraud",
+        "null_hypothesis": "card4 and isFraud are statistically independent.",
+        "alt_hypothesis": "card4 and isFraud are associated (not independent).",
+        "table_shape": [
+          5,
+          2
+        ],
+        "n_observations": 590540,
+        "chi2_statistic": 368.9019,
+        "degrees_of_freedom": 4,
+        "p_value_primary": 1.4527766665422798e-78,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 55.18,
+          "pct_cells_expected_lt_5": 0.0,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.025,
+          "cramers_v_bias_corrected": 0.0249,
+          "magnitude": "negligible"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 1.4527766665422798e-78,
+          "holm_adjusted_p": 4.358329999626839e-78,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "card6",
+        "target": "isFraud",
+        "null_hypothesis": "card6 and isFraud are statistically independent.",
+        "alt_hypothesis": "card6 and isFraud are associated (not independent).",
+        "table_shape": [
+          5,
+          2
+        ],
+        "n_observations": 590540,
+        "chi2_statistic": 5966.3013,
+        "degrees_of_freedom": 4,
+        "p_value_primary": 0.0,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 0.52,
+          "pct_cells_expected_lt_5": 20.0,
+          "chi2_assumption_ok": false
+        },
+        "effect_sizes": {
+          "cramers_v": 0.1005,
+          "cramers_v_bias_corrected": 0.1005,
+          "magnitude": "small"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.0,
+          "holm_adjusted_p": 0.0,
+          "reject_h0_holm": true
+        }
+      },
+      {
+        "test_family": "categorical_independence",
+        "feature": "has_identity_record",
+        "target": "isFraud",
+        "null_hypothesis": "has_identity_record and isFraud are statistically independent.",
+        "alt_hypothesis": "has_identity_record and isFraud are associated (not independent).",
+        "table_shape": [
+          2,
+          2
+        ],
+        "n_observations": 590540,
+        "chi2_statistic": 10683.6359,
+        "degrees_of_freedom": 1,
+        "p_value_primary": 0.0,
+        "reject_h0_unadjusted": true,
+        "assumptions": {
+          "min_expected_count": 5046.71,
+          "pct_cells_expected_lt_5": 0.0,
+          "chi2_assumption_ok": true
+        },
+        "effect_sizes": {
+          "cramers_v": 0.1345,
+          "cramers_v_bias_corrected": 0.1345,
+          "magnitude": "small"
+        },
+        "causation_note": "Chi-square measures association, not causation.",
+        "holm_bonferroni": {
+          "raw_p_value": 0.0,
+          "holm_adjusted_p": 0.0,
+          "reject_h0_holm": true
+        }
+      }
+    ],
+    "correlations_vs_target": [
+      {
+        "feature": "dist1",
+        "n_pairs": 238269,
+        "pearson_r": 0.0215,
+        "pearson_p": 8.043210589492952e-26,
+        "spearman_rho": 0.0208,
+        "spearman_p": 3.2817706377199497e-24,
+        "spearman_magnitude": "negligible"
+      },
+      {
+        "feature": "TransactionDT",
+        "n_pairs": 590540,
+        "pearson_r": 0.0131,
+        "pearson_p": 7.523524454608936e-24,
+        "spearman_rho": 0.0142,
+        "spearman_p": 1.337690210224739e-27,
+        "spearman_magnitude": "negligible"
+      },
+      {
+        "feature": "TransactionAmt",
+        "n_pairs": 590540,
+        "pearson_r": 0.0113,
+        "pearson_p": 3.343462460231257e-18,
+        "spearman_rho": -0.0016,
+        "spearman_p": 0.22590812833879026,
+        "spearman_magnitude": "negligible"
+      }
+    ]
+  }
+}

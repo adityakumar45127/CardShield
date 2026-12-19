@@ -1,0 +1,83 @@
+{
+  "methodological_note": "Dataset A (IEEE-CIS) and Dataset B (UCI Credit) are independent datasets with no shared customer identifiers and must never be joined.",
+  "dataset_a_ieee_cis": {
+    "train_transaction": {
+      "status": "ok",
+      "path": "D:\\Projects\\CARDSHIELD\\data\\raw\\ieee_cis\\train_transaction.csv",
+      "file_size_mb": 651.69,
+      "row_count": 590540,
+      "column_count": 394,
+      "sample_rows_inspected": 50000,
+      "column_groups": {
+        "keys_and_target": 2,
+        "core_transaction": 3,
+        "card": 6,
+        "address_and_distance": 4,
+        "email_domains": 2,
+        "C_count_features": 14,
+        "D_timedelta_features": 15,
+        "M_match_features": 9,
+        "V_vesta_features": 339
+      },
+      "dtype_counts_sample": {
+        "float64": 376,
+        "str": 14,
+        "int64": 4
+      },
+      "columns_with_gt50pct_missing_sample": 192,
+      "columns_with_gt80pct_missing_sample": 11,
+      "columns_complete_sample": 75,
+      "transaction_id_unique": true,
+      "transaction_id_nulls": 0,
+      "target_counts_full": {
+        "0": 569877,
+        "1": 20663
+      },
+      "fraud_rate_pct_full": 3.499,
+      "transaction_dt_min": 86400,
+      "transaction_dt_max": 15811131,
+      "transaction_dt_span_days": 182.0,
+      "transaction_dt_is_monotonic": true
+    },
+    "train_identity": {
+      "status": "ok",
+      "path": "D:\\Projects\\CARDSHIELD\\data\\raw\\ieee_cis\\train_identity.csv",
+      "file_size_mb": 25.3,
+      "row_count": 144233,
+      "column_count": 41,
+      "sample_rows_inspected": 50000,
+      "column_groups": {
+        "keys_and_target": 1,
+        "id_features": 38,
+        "device_features": 2
+      },
+      "dtype_counts_sample": {
+        "float64": 23,
+        "str": 17,
+        "int64": 1
+      },
+      "columns_with_gt50pct_missing_sample": 12,
+      "columns_with_gt80pct_missing_sample": 9,
+      "columns_complete_sample": 3,
+      "transaction_id_unique": true,
+      "transaction_id_nulls": 0
+    },
+    "join_coverage": {
+      "status": "ok",
+      "join_key": "TransactionID",
+      "tx_unique_ids": 590540,
+      "id_unique_ids": 144233,
+      "matched_transactions": 144233,
+      "pct_transactions_with_identity": 24.42,
+      "unmatched_identity_ids": 0
+    }
+  },
+  "dataset_b_uci_credit": {
+    "status": "missing",
+    "expected_paths": [
+      "D:\\Projects\\CARDSHIELD\\data\\raw\\uci_credit\\default_of_credit_card_clients.csv",
+      "D:\\Projects\\CARDSHIELD\\data\\raw\\uci_credit\\default_of_credit_card_clients.xls"
+    ],
+    "message": "File not found. See data/README.md for download instructions."
+  }
+}

@@ -95,7 +95,20 @@ if submitted:
 
     agg, model = load_fraud_artifacts(selected_model)
     fe = agg.transform(engineer_fraud_features(row))
-    X = fe[FRAUD_ALL_MODEL_COLS]
+
+    n_v_feats = meta["models"].get(selected_model, {}).get("n_v_features", 0)
+    if selected_model == meta.get("best_model_by_val_pr_auc") and n_v_feats > 0:
+        model_cols = list(meta["numeric_features"]) + list(meta["categorical_features"])
+        st.caption(
+            f"Note: `{selected_model}` uses {n_v_feats} train-selected anonymized `V*` features; "
+            "omitted `V*` fields default to missing (`NaN`) using XGBoost's native missing-value routing."
+        )
+    else:
+        model_cols = list(FRAUD_ALL_MODEL_COLS)
+    for col in model_cols:
+        if col not in fe.columns:
+            fe[col] = float("nan")
+    X = fe[model_cols]
 
     if selected_model == "isolation_forest":
         prob = float(model["scorer"].score_samples_normalized(model["preprocessor"].transform(X))[0])

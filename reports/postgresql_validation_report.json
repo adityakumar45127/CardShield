@@ -1,0 +1,1232 @@
+{
+  "executed_at_utc": "2026-12-19T14:40:58.897803+00:00",
+  "host": "localhost",
+  "port": 5432,
+  "database": "cardshield",
+  "table_row_counts": {
+    "fraud.transactions": 590540,
+    "fraud.identities": 144233,
+    "credit.clients": 30000,
+    "credit.monthly_statements": 180000
+  },
+  "total_queries": 28,
+  "passed": 28,
+  "failed": 0,
+  "queries": [
+    {
+      "query_id": "F01",
+      "suite": "fraud",
+      "title": "Overall Fraud Prevalence and Dollar Exposure",
+      "status": "PASS",
+      "row_count": 1,
+      "column_count": 7,
+      "columns": [
+        "total_transactions",
+        "fraud_transactions",
+        "genuine_transactions",
+        "fraud_rate_pct",
+        "total_amount_usd",
+        "fraud_amount_usd",
+        "fraud_amount_share_pct"
+      ],
+      "elapsed_ms": 3587.6,
+      "output_csv": "reports\\sql_outputs\\F01_fraud.csv",
+      "sample_rows": [
+        {
+          "total_transactions": 590540,
+          "fraud_transactions": 20663,
+          "genuine_transactions": 569877,
+          "fraud_rate_pct": 3.499,
+          "total_amount_usd": 79738946.52,
+          "fraud_amount_usd": 3083843.96,
+          "fraud_amount_share_pct": 3.8674
+        }
+      ]
+    },
+    {
+      "query_id": "F02",
+      "suite": "fraud",
+      "title": "Fraud Rate and Exposure by Product Code",
+      "status": "PASS",
+      "row_count": 5,
+      "column_count": 8,
+      "columns": [
+        "product_cd",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "risk_ratio_vs_baseline",
+        "fraud_amount_usd",
+        "avg_tx_amt_usd",
+        "risk_tier"
+      ],
+      "elapsed_ms": 293.7,
+      "output_csv": "reports\\sql_outputs\\F02_fraud.csv",
+      "sample_rows": [
+        {
+          "product_cd": "C",
+          "tx_count": 68519,
+          "fraud_count": 8008,
+          "fraud_rate_pct": 11.6873,
+          "risk_ratio_vs_baseline": 3.34,
+          "fraud_amount_usd": 391420.5,
+          "avg_tx_amt_usd": 42.87,
+          "risk_tier": "High Risk"
+        },
+        {
+          "product_cd": "S",
+          "tx_count": 11628,
+          "fraud_count": 686,
+          "fraud_rate_pct": 5.8996,
+          "risk_ratio_vs_baseline": 1.69,
+          "fraud_amount_usd": 43416.0,
+          "avg_tx_amt_usd": 60.27,
+          "risk_tier": "Moderate Risk"
+        },
+        {
+          "product_cd": "H",
+          "tx_count": 33024,
+          "fraud_count": 1574,
+          "fraud_rate_pct": 4.7662,
+          "risk_ratio_vs_baseline": 1.36,
+          "fraud_amount_usd": 246632.0,
+          "avg_tx_amt_usd": 73.17,
+          "risk_tier": "Moderate Risk"
+        }
+      ]
+    },
+    {
+      "query_id": "F03",
+      "suite": "fraud",
+      "title": "Hourly Fraud Pattern (Relative Clock Hour)",
+      "status": "PASS",
+      "row_count": 24,
+      "column_count": 6,
+      "columns": [
+        "transaction_hour",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd",
+        "fraud_rate_rank"
+      ],
+      "elapsed_ms": 163.8,
+      "output_csv": "reports\\sql_outputs\\F03_fraud.csv",
+      "sample_rows": [
+        {
+          "transaction_hour": 0,
+          "tx_count": 37795,
+          "fraud_count": 1186,
+          "fraud_rate_pct": 3.138,
+          "fraud_amount_usd": 167359.21,
+          "fraud_rate_rank": 18
+        },
+        {
+          "transaction_hour": 1,
+          "tx_count": 32797,
+          "fraud_count": 1027,
+          "fraud_rate_pct": 3.1314,
+          "fraud_amount_usd": 139679.92,
+          "fraud_rate_rank": 19
+        },
+        {
+          "transaction_hour": 2,
+          "tx_count": 26732,
+          "fraud_count": 1002,
+          "fraud_rate_pct": 3.7483,
+          "fraud_amount_usd": 122812.93,
+          "fraud_rate_rank": 10
+        }
+      ]
+    },
+    {
+      "query_id": "F04",
+      "suite": "fraud",
+      "title": "Daily Fraud Trend with Day-over-Day Change and 7-Day Rolling Rate",
+      "status": "PASS",
+      "row_count": 182,
+      "column_count": 7,
+      "columns": [
+        "transaction_day",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "dod_rate_change_pp",
+        "rolling_7d_fraud_rate_pct",
+        "fraud_amount_usd"
+      ],
+      "elapsed_ms": 155.9,
+      "output_csv": "reports\\sql_outputs\\F04_fraud.csv",
+      "sample_rows": [
+        {
+          "transaction_day": 1,
+          "tx_count": 5122,
+          "fraud_count": 112,
+          "fraud_rate_pct": 2.1866,
+          "dod_rate_change_pp": NaN,
+          "rolling_7d_fraud_rate_pct": 2.1866,
+          "fraud_amount_usd": 20337.12
+        },
+        {
+          "transaction_day": 2,
+          "tx_count": 3730,
+          "fraud_count": 123,
+          "fraud_rate_pct": 3.2976,
+          "dod_rate_change_pp": 1.111,
+          "rolling_7d_fraud_rate_pct": 2.7421,
+          "fraud_amount_usd": 15359.59
+        },
+        {
+          "transaction_day": 3,
+          "tx_count": 3241,
+          "fraud_count": 92,
+          "fraud_rate_pct": 2.8386,
+          "dod_rate_change_pp": -0.459,
+          "rolling_7d_fraud_rate_pct": 2.7743,
+          "fraud_amount_usd": 14254.3
+        }
+      ]
+    },
+    {
+      "query_id": "F05",
+      "suite": "fraud",
+      "title": "Genuine vs. Fraudulent Transaction Amount Distribution",
+      "status": "PASS",
+      "row_count": 2,
+      "column_count": 11,
+      "columns": [
+        "tx_class",
+        "tx_count",
+        "min_amt",
+        "p25_amt",
+        "median_amt",
+        "mean_amt",
+        "stddev_amt",
+        "p75_amt",
+        "p95_amt",
+        "p99_amt",
+        "max_amt"
+      ],
+      "elapsed_ms": 1171.4,
+      "output_csv": "reports\\sql_outputs\\F05_fraud.csv",
+      "sample_rows": [
+        {
+          "tx_class": "Genuine",
+          "tx_count": 569877,
+          "min_amt": 0.25,
+          "p25_amt": 43.97,
+          "median_amt": 68.5,
+          "mean_amt": 134.51,
+          "stddev_amt": 239.4,
+          "p75_amt": 120.0,
+          "p95_amt": 435.0,
+          "p99_amt": 1104.0,
+          "max_amt": 31937.39
+        },
+        {
+          "tx_class": "Fraud",
+          "tx_count": 20663,
+          "min_amt": 0.29,
+          "p25_amt": 35.04,
+          "median_amt": 75.0,
+          "mean_amt": 149.24,
+          "stddev_amt": 232.21,
+          "p75_amt": 161.0,
+          "p95_amt": 500.0,
+          "p99_amt": 994.0,
+          "max_amt": 5191.0
+        }
+      ]
+    },
+    {
+      "query_id": "F06",
+      "suite": "fraud",
+      "title": "Amount Bucket Risk Profiling (Volume vs. Dollar Concentration)",
+      "status": "PASS",
+      "row_count": 7,
+      "column_count": 7,
+      "columns": [
+        "amount_bucket",
+        "tx_count",
+        "share_of_tx_pct",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd",
+        "share_of_fraud_usd_pct"
+      ],
+      "elapsed_ms": 260.1,
+      "output_csv": "reports\\sql_outputs\\F06_fraud.csv",
+      "sample_rows": [
+        {
+          "amount_bucket": "1. < $25",
+          "tx_count": 43329,
+          "share_of_tx_pct": 7.34,
+          "fraud_count": 3019,
+          "fraud_rate_pct": 6.9676,
+          "fraud_amount_usd": 46755.49,
+          "share_of_fraud_usd_pct": 1.52
+        },
+        {
+          "amount_bucket": "2. $25 - $49.99",
+          "tx_count": 144186,
+          "share_of_tx_pct": 24.42,
+          "fraud_count": 4461,
+          "fraud_rate_pct": 3.0939,
+          "fraud_amount_usd": 163935.91,
+          "share_of_fraud_usd_pct": 5.32
+        },
+        {
+          "amount_bucket": "3. $50 - $99.99",
+          "tx_count": 160741,
+          "share_of_tx_pct": 27.22,
+          "fraud_count": 4618,
+          "fraud_rate_pct": 2.8729,
+          "fraud_amount_usd": 320696.41,
+          "share_of_fraud_usd_pct": 10.4
+        }
+      ]
+    },
+    {
+      "query_id": "F07",
+      "suite": "fraud",
+      "title": "Card Network and Funding Type Cross-Segment Risk",
+      "status": "PASS",
+      "row_count": 7,
+      "column_count": 7,
+      "columns": [
+        "card_network",
+        "card_type",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "avg_tx_amt_usd",
+        "fraud_amount_usd"
+      ],
+      "elapsed_ms": 238.8,
+      "output_csv": "reports\\sql_outputs\\F07_fraud.csv",
+      "sample_rows": [
+        {
+          "card_network": "discover",
+          "card_type": "credit",
+          "tx_count": 6304,
+          "fraud_count": 500,
+          "fraud_rate_pct": 7.9315,
+          "avg_tx_amt_usd": 267.09,
+          "fraud_amount_usd": 177175.59
+        },
+        {
+          "card_network": "mastercard",
+          "card_type": "credit",
+          "tx_count": 50772,
+          "fraud_count": 3511,
+          "fraud_rate_pct": 6.9152,
+          "avg_tx_amt_usd": 185.08,
+          "fraud_amount_usd": 478001.21
+        },
+        {
+          "card_network": "visa",
+          "card_type": "credit",
+          "tx_count": 83732,
+          "fraud_count": 5704,
+          "fraud_rate_pct": 6.8122,
+          "avg_tx_amt_usd": 188.78,
+          "fraud_amount_usd": 959400.78
+        }
+      ]
+    },
+    {
+      "query_id": "F08",
+      "suite": "fraud",
+      "title": "Identity Record Coverage vs. Fraud Risk",
+      "status": "PASS",
+      "row_count": 2,
+      "column_count": 6,
+      "columns": [
+        "identity_status",
+        "tx_count",
+        "share_of_tx_pct",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd"
+      ],
+      "elapsed_ms": 1071.6,
+      "output_csv": "reports\\sql_outputs\\F08_fraud.csv",
+      "sample_rows": [
+        {
+          "identity_status": "Has Identity Record",
+          "tx_count": 144233,
+          "share_of_tx_pct": 24.42,
+          "fraud_count": 11318,
+          "fraud_rate_pct": 7.847,
+          "fraud_amount_usd": 1005154.61
+        },
+        {
+          "identity_status": "No Identity Record",
+          "tx_count": 446307,
+          "share_of_tx_pct": 75.58,
+          "fraud_count": 9345,
+          "fraud_rate_pct": 2.0939,
+          "fraud_amount_usd": 2078689.35
+        }
+      ]
+    },
+    {
+      "query_id": "F09",
+      "suite": "fraud",
+      "title": "Device Type and Top Browser Profiles (Identity Subset)",
+      "status": "PASS",
+      "row_count": 25,
+      "column_count": 7,
+      "columns": [
+        "device_type",
+        "browser_info",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd",
+        "risk_rank"
+      ],
+      "elapsed_ms": 285.4,
+      "output_csv": "reports\\sql_outputs\\F09_fraud.csv",
+      "sample_rows": [
+        {
+          "device_type": "mobile",
+          "browser_info": "android webview 4.0",
+          "tx_count": 285,
+          "fraud_count": 69,
+          "fraud_rate_pct": 24.2105,
+          "fraud_amount_usd": 4659.66,
+          "risk_rank": 1
+        },
+        {
+          "device_type": "mobile",
+          "browser_info": "other",
+          "tx_count": 312,
+          "fraud_count": 61,
+          "fraud_rate_pct": 19.5513,
+          "fraud_amount_usd": 5733.51,
+          "risk_rank": 2
+        },
+        {
+          "device_type": "mobile",
+          "browser_info": "chrome 58.0 for android",
+          "tx_count": 262,
+          "fraud_count": 50,
+          "fraud_rate_pct": 19.084,
+          "fraud_amount_usd": 5212.29,
+          "risk_rank": 3
+        }
+      ]
+    },
+    {
+      "query_id": "F10",
+      "suite": "fraud",
+      "title": "Purchaser vs. Recipient Email Domain Mismatch",
+      "status": "PASS",
+      "row_count": 5,
+      "column_count": 5,
+      "columns": [
+        "email_match_status",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "avg_tx_amt_usd"
+      ],
+      "elapsed_ms": 332.3,
+      "output_csv": "reports\\sql_outputs\\F10_fraud.csv",
+      "sample_rows": [
+        {
+          "email_match_status": "Same Domain",
+          "tx_count": 102504,
+          "fraud_count": 9892,
+          "fraud_rate_pct": 9.6504,
+          "avg_tx_amt_usd": 76.77
+        },
+        {
+          "email_match_status": "Recipient Only",
+          "tx_count": 11064,
+          "fraud_count": 653,
+          "fraud_rate_pct": 5.902,
+          "avg_tx_amt_usd": 59.67
+        },
+        {
+          "email_match_status": "Different Domains",
+          "tx_count": 23723,
+          "fraud_count": 682,
+          "fraud_rate_pct": 2.8748,
+          "avg_tx_amt_usd": 123.88
+        }
+      ]
+    },
+    {
+      "query_id": "F11",
+      "suite": "fraud",
+      "title": "Highest-Risk Billing Region x Product Segments",
+      "status": "PASS",
+      "row_count": 15,
+      "column_count": 7,
+      "columns": [
+        "product_cd",
+        "addr1",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd",
+        "region_rank"
+      ],
+      "elapsed_ms": 262.0,
+      "output_csv": "reports\\sql_outputs\\F11_fraud.csv",
+      "sample_rows": [
+        {
+          "product_cd": "C",
+          "addr1": 161.0,
+          "tx_count": 421,
+          "fraud_count": 82,
+          "fraud_rate_pct": 19.4774,
+          "fraud_amount_usd": 3769.05,
+          "region_rank": 1
+        },
+        {
+          "product_cd": "C",
+          "addr1": 130.0,
+          "tx_count": 342,
+          "fraud_count": 29,
+          "fraud_rate_pct": 8.4795,
+          "fraud_amount_usd": 1831.77,
+          "region_rank": 2
+        },
+        {
+          "product_cd": "C",
+          "addr1": 465.0,
+          "tx_count": 503,
+          "fraud_count": 42,
+          "fraud_rate_pct": 8.3499,
+          "fraud_amount_usd": 2412.76,
+          "region_rank": 3
+        }
+      ]
+    },
+    {
+      "query_id": "F12",
+      "suite": "fraud",
+      "title": "Match Flag (M4, M6) Missingness and Fraud Profile",
+      "status": "PASS",
+      "row_count": 12,
+      "column_count": 6,
+      "columns": [
+        "m4_flag",
+        "m6_flag",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "fraud_amount_usd"
+      ],
+      "elapsed_ms": 259.6,
+      "output_csv": "reports\\sql_outputs\\F12_fraud.csv",
+      "sample_rows": [
+        {
+          "m4_flag": "M2",
+          "m6_flag": "MISSING",
+          "tx_count": 56063,
+          "fraud_count": 6606,
+          "fraud_rate_pct": 11.7832,
+          "fraud_amount_usd": 318553.41
+        },
+        {
+          "m4_flag": "M0",
+          "m6_flag": "MISSING",
+          "tx_count": 17206,
+          "fraud_count": 1307,
+          "fraud_rate_pct": 7.5962,
+          "fraud_amount_usd": 99069.13
+        },
+        {
+          "m4_flag": "M2",
+          "m6_flag": "F",
+          "tx_count": 2667,
+          "fraud_count": 161,
+          "fraud_rate_pct": 6.0367,
+          "fraud_amount_usd": 27707.48
+        }
+      ]
+    },
+    {
+      "query_id": "F13",
+      "suite": "fraud",
+      "title": "Top 3 Largest Fraudulent Transactions per Product Category",
+      "status": "PASS",
+      "row_count": 15,
+      "column_count": 10,
+      "columns": [
+        "product_cd",
+        "rn",
+        "transaction_id",
+        "transaction_day",
+        "transaction_hour",
+        "transaction_amt",
+        "card4",
+        "card6",
+        "device_type",
+        "p_emaildomain"
+      ],
+      "elapsed_ms": 244.2,
+      "output_csv": "reports\\sql_outputs\\F13_fraud.csv",
+      "sample_rows": [
+        {
+          "product_cd": "C",
+          "rn": 1,
+          "transaction_id": 3389880,
+          "transaction_day": 117,
+          "transaction_hour": 17,
+          "transaction_amt": 712.9,
+          "card4": "mastercard",
+          "card6": "debit",
+          "device_type": "desktop",
+          "p_emaildomain": "gmail.com"
+        },
+        {
+          "product_cd": "C",
+          "rn": 2,
+          "transaction_id": 3389739,
+          "transaction_day": 117,
+          "transaction_hour": 17,
+          "transaction_amt": 675.38,
+          "card4": "visa",
+          "card6": "credit",
+          "device_type": "desktop",
+          "p_emaildomain": "gmail.com"
+        },
+        {
+          "product_cd": "C",
+          "rn": 3,
+          "transaction_id": 3107725,
+          "transaction_day": 27,
+          "transaction_hour": 7,
+          "transaction_amt": 408.1,
+          "card4": "visa",
+          "card6": "debit",
+          "device_type": "desktop",
+          "p_emaildomain": "gmail.com"
+        }
+      ]
+    },
+    {
+      "query_id": "F14",
+      "suite": "fraud",
+      "title": "Inter-Transaction Time Gap Proxy (card1 + addr1 Entity Proxy)",
+      "status": "PASS",
+      "row_count": 6,
+      "column_count": 5,
+      "columns": [
+        "gap_bucket",
+        "tx_count",
+        "fraud_count",
+        "fraud_rate_pct",
+        "avg_secs_to_next_eda_only"
+      ],
+      "elapsed_ms": 1578.3,
+      "output_csv": "reports\\sql_outputs\\F14_fraud.csv",
+      "sample_rows": [
+        {
+          "gap_bucket": "1. First Observed",
+          "tx_count": 37531,
+          "fraud_count": 961,
+          "fraud_rate_pct": 2.5605,
+          "avg_secs_to_next_eda_only": 1872984.7
+        },
+        {
+          "gap_bucket": "2. < 1 min",
+          "tx_count": 10100,
+          "fraud_count": 613,
+          "fraud_rate_pct": 6.0693,
+          "avg_secs_to_next_eda_only": 193214.5
+        },
+        {
+          "gap_bucket": "3. 1 - 5 min",
+          "tx_count": 27498,
+          "fraud_count": 1352,
+          "fraud_rate_pct": 4.9167,
+          "avg_secs_to_next_eda_only": 233526.7
+        }
+      ]
+    },
+    {
+      "query_id": "F15",
+      "suite": "fraud",
+      "title": "Pareto Concentration of Fraud Dollar Losses by Segment",
+      "status": "PASS",
+      "row_count": 19,
+      "column_count": 7,
+      "columns": [
+        "product_cd",
+        "card4",
+        "tx_count",
+        "fraud_count",
+        "fraud_amount_usd",
+        "pct_of_total_fraud_usd",
+        "cumulative_fraud_usd_pct"
+      ],
+      "elapsed_ms": 233.2,
+      "output_csv": "reports\\sql_outputs\\F15_fraud.csv",
+      "sample_rows": [
+        {
+          "product_cd": "W",
+          "card4": "visa",
+          "tx_count": 291533,
+          "fraud_count": 6174,
+          "fraud_amount_usd": 1377202.34,
+          "pct_of_total_fraud_usd": 44.67,
+          "cumulative_fraud_usd_pct": 44.67
+        },
+        {
+          "product_cd": "W",
+          "card4": "mastercard",
+          "tx_count": 142387,
+          "fraud_count": 2438,
+          "fraud_amount_usd": 511438.93,
+          "pct_of_total_fraud_usd": 16.59,
+          "cumulative_fraud_usd_pct": 61.26
+        },
+        {
+          "product_cd": "C",
+          "card4": "visa",
+          "tx_count": 40904,
+          "fraud_count": 4916,
+          "fraud_amount_usd": 242853.27,
+          "pct_of_total_fraud_usd": 7.88,
+          "cumulative_fraud_usd_pct": 69.13
+        }
+      ]
+    },
+    {
+      "query_id": "F16",
+      "suite": "fraud",
+      "title": "Key Field Missingness Impact vs. Portfolio Baseline",
+      "status": "PASS",
+      "row_count": 8,
+      "column_count": 5,
+      "columns": [
+        "feature_name",
+        "value_status",
+        "tx_count",
+        "fraud_rate_pct",
+        "ratio_vs_baseline"
+      ],
+      "elapsed_ms": 798.4,
+      "output_csv": "reports\\sql_outputs\\F16_fraud.csv",
+      "sample_rows": [
+        {
+          "feature_name": "card2",
+          "value_status": "NULL",
+          "tx_count": 8933,
+          "fraud_rate_pct": 4.7353,
+          "ratio_vs_baseline": 1.35
+        },
+        {
+          "feature_name": "card2",
+          "value_status": "Present",
+          "tx_count": 581607,
+          "fraud_rate_pct": 3.48,
+          "ratio_vs_baseline": 0.99
+        },
+        {
+          "feature_name": "dist1",
+          "value_status": "NULL",
+          "tx_count": 352271,
+          "fraud_rate_pct": 4.5158,
+          "ratio_vs_baseline": 1.29
+        }
+      ]
+    },
+    {
+      "query_id": "C01",
+      "suite": "credit",
+      "title": "Overall Credit Portfolio Default Rate and Exposure",
+      "status": "PASS",
+      "row_count": 1,
+      "column_count": 7,
+      "columns": [
+        "total_clients",
+        "defaulted_clients",
+        "non_defaulted_clients",
+        "default_rate_pct",
+        "total_credit_limit_ntd",
+        "defaulted_limit_ntd",
+        "limit_weighted_default_pct"
+      ],
+      "elapsed_ms": 20.4,
+      "output_csv": "reports\\sql_outputs\\C01_credit.csv",
+      "sample_rows": [
+        {
+          "total_clients": 30000,
+          "defaulted_clients": 6636,
+          "non_defaulted_clients": 23364,
+          "default_rate_pct": 22.12,
+          "total_credit_limit_ntd": 5024529680.0,
+          "defaulted_limit_ntd": 863407680.0,
+          "limit_weighted_default_pct": 17.1839
+        }
+      ]
+    },
+    {
+      "query_id": "C02",
+      "suite": "credit",
+      "title": "Default Rate by Latest Repayment Status (pay_0, Sep 2005)",
+      "status": "PASS",
+      "row_count": 11,
+      "column_count": 7,
+      "columns": [
+        "pay_0",
+        "status_label",
+        "client_count",
+        "share_of_clients_pct",
+        "default_count",
+        "default_rate_pct",
+        "risk_ratio_vs_baseline"
+      ],
+      "elapsed_ms": 28.6,
+      "output_csv": "reports\\sql_outputs\\C02_credit.csv",
+      "sample_rows": [
+        {
+          "pay_0": -2,
+          "status_label": "Undocumented (-2: often no consumption)",
+          "client_count": 2759,
+          "share_of_clients_pct": 9.2,
+          "default_count": 365,
+          "default_rate_pct": 13.2294,
+          "risk_ratio_vs_baseline": 0.6
+        },
+        {
+          "pay_0": -1,
+          "status_label": "Pay Duly (-1)",
+          "client_count": 5686,
+          "share_of_clients_pct": 18.95,
+          "default_count": 954,
+          "default_rate_pct": 16.7781,
+          "risk_ratio_vs_baseline": 0.76
+        },
+        {
+          "pay_0": 0,
+          "status_label": "Undocumented (0: often revolving credit)",
+          "client_count": 14737,
+          "share_of_clients_pct": 49.12,
+          "default_count": 1888,
+          "default_rate_pct": 12.8113,
+          "risk_ratio_vs_baseline": 0.58
+        }
+      ]
+    },
+    {
+      "query_id": "C03",
+      "suite": "credit",
+      "title": "Default Risk Across Credit Limit Quintiles",
+      "status": "PASS",
+      "row_count": 5,
+      "column_count": 7,
+      "columns": [
+        "limit_quintile",
+        "client_count",
+        "min_limit_ntd",
+        "max_limit_ntd",
+        "avg_latest_bill_ntd",
+        "default_count",
+        "default_rate_pct"
+      ],
+      "elapsed_ms": 61.2,
+      "output_csv": "reports\\sql_outputs\\C03_credit.csv",
+      "sample_rows": [
+        {
+          "limit_quintile": 1,
+          "client_count": 6000,
+          "min_limit_ntd": 10000.0,
+          "max_limit_ntd": 50000.0,
+          "avg_latest_bill_ntd": 19555.95,
+          "default_count": 1977,
+          "default_rate_pct": 32.95
+        },
+        {
+          "limit_quintile": 2,
+          "client_count": 6000,
+          "min_limit_ntd": 50000.0,
+          "max_limit_ntd": 100000.0,
+          "avg_latest_bill_ntd": 40419.72,
+          "default_count": 1579,
+          "default_rate_pct": 26.3167
+        },
+        {
+          "limit_quintile": 3,
+          "client_count": 6000,
+          "min_limit_ntd": 100000.0,
+          "max_limit_ntd": 180000.0,
+          "avg_latest_bill_ntd": 55122.21,
+          "default_count": 1242,
+          "default_rate_pct": 20.7
+        }
+      ]
+    },
+    {
+      "query_id": "C04",
+      "suite": "credit",
+      "title": "Latest Bill-to-Limit Ratio (Credit Utilization Proxy) vs. Default",
+      "status": "PASS",
+      "row_count": 7,
+      "column_count": 4,
+      "columns": [
+        "utilization_band",
+        "client_count",
+        "default_count",
+        "default_rate_pct"
+      ],
+      "elapsed_ms": 46.4,
+      "output_csv": "reports\\sql_outputs\\C04_credit.csv",
+      "sample_rows": [
+        {
+          "utilization_band": "1. Negative Bill (< 0%)",
+          "client_count": 590,
+          "default_count": 109,
+          "default_rate_pct": 18.4746
+        },
+        {
+          "utilization_band": "2. Zero Bill (0%)",
+          "client_count": 2008,
+          "default_count": 534,
+          "default_rate_pct": 26.5936
+        },
+        {
+          "utilization_band": "3. Low (0-30%)",
+          "client_count": 12194,
+          "default_count": 2065,
+          "default_rate_pct": 16.9346
+        }
+      ]
+    },
+    {
+      "query_id": "C05",
+      "suite": "credit",
+      "title": "Payment-to-Previous-Bill Coverage Ratio vs. Default",
+      "status": "PASS",
+      "row_count": 6,
+      "column_count": 4,
+      "columns": [
+        "payment_coverage_band",
+        "client_count",
+        "default_count",
+        "default_rate_pct"
+      ],
+      "elapsed_ms": 31.2,
+      "output_csv": "reports\\sql_outputs\\C05_credit.csv",
+      "sample_rows": [
+        {
+          "payment_coverage_band": "0. Zero/Credit Prior Bill",
+          "client_count": 3175,
+          "default_count": 744,
+          "default_rate_pct": 23.4331
+        },
+        {
+          "payment_coverage_band": "1. No Payment (0%)",
+          "client_count": 2220,
+          "default_count": 1166,
+          "default_rate_pct": 52.5225
+        },
+        {
+          "payment_coverage_band": "2. < 10% Paid",
+          "client_count": 12692,
+          "default_count": 2707,
+          "default_rate_pct": 21.3284
+        }
+      ]
+    },
+    {
+      "query_id": "C06",
+      "suite": "credit",
+      "title": "Monthly Delinquency Trend Across Apr-Sep 2005 (Date Functions + LAG)",
+      "status": "PASS",
+      "row_count": 6,
+      "column_count": 7,
+      "columns": [
+        "statement_month",
+        "active_records",
+        "delayed_1plus_pct",
+        "mom_change_1plus_pp",
+        "delayed_2plus_pct",
+        "avg_bill_amt",
+        "avg_pay_amt"
+      ],
+      "elapsed_ms": 223.0,
+      "output_csv": "reports\\sql_outputs\\C06_credit.csv",
+      "sample_rows": [
+        {
+          "statement_month": "2005-04",
+          "active_records": 30000,
+          "delayed_1plus_pct": 10.26,
+          "mom_change_1plus_pp": NaN,
+          "delayed_2plus_pct": 10.26,
+          "avg_bill_amt": 38871.76,
+          "avg_pay_amt": 5215.5
+        },
+        {
+          "statement_month": "2005-05",
+          "active_records": 30000,
+          "delayed_1plus_pct": 9.89,
+          "mom_change_1plus_pp": -0.37,
+          "delayed_2plus_pct": 9.89,
+          "avg_bill_amt": 40311.4,
+          "avg_pay_amt": 4799.39
+        },
+        {
+          "statement_month": "2005-06",
+          "active_records": 30000,
+          "delayed_1plus_pct": 11.7,
+          "mom_change_1plus_pp": 1.81,
+          "delayed_2plus_pct": 11.69,
+          "avg_bill_amt": 43262.95,
+          "avg_pay_amt": 4826.08
+        }
+      ]
+    },
+    {
+      "query_id": "C07",
+      "suite": "credit",
+      "title": "Repayment Status Trajectory (Improving vs. Deteriorating)",
+      "status": "PASS",
+      "row_count": 3,
+      "column_count": 4,
+      "columns": [
+        "sep_trajectory",
+        "client_count",
+        "default_count",
+        "default_rate_pct"
+      ],
+      "elapsed_ms": 216.3,
+      "output_csv": "reports\\sql_outputs\\C07_credit.csv",
+      "sample_rows": [
+        {
+          "sep_trajectory": "Worsened (Higher Delay)",
+          "client_count": 3699,
+          "default_count": 1468,
+          "default_rate_pct": 39.6864
+        },
+        {
+          "sep_trajectory": "Improved (Lower Delay)",
+          "client_count": 3165,
+          "default_count": 1106,
+          "default_rate_pct": 34.9447
+        },
+        {
+          "sep_trajectory": "Unchanged",
+          "client_count": 23136,
+          "default_count": 4062,
+          "default_rate_pct": 17.5571
+        }
+      ]
+    },
+    {
+      "query_id": "C08",
+      "suite": "credit",
+      "title": "Chronic Delinquency Count Across 6 Months (Apr-Sep 2005)",
+      "status": "PASS",
+      "row_count": 7,
+      "column_count": 6,
+      "columns": [
+        "months_delayed_1plus",
+        "client_count",
+        "share_of_portfolio_pct",
+        "default_count",
+        "default_rate_pct",
+        "avg_months_2plus"
+      ],
+      "elapsed_ms": 108.2,
+      "output_csv": "reports\\sql_outputs\\C08_credit.csv",
+      "sample_rows": [
+        {
+          "months_delayed_1plus": 0,
+          "client_count": 19931,
+          "share_of_portfolio_pct": 66.44,
+          "default_count": 2334,
+          "default_rate_pct": 11.7104,
+          "avg_months_2plus": 0.0
+        },
+        {
+          "months_delayed_1plus": 1,
+          "client_count": 4426,
+          "share_of_portfolio_pct": 14.75,
+          "default_count": 1320,
+          "default_rate_pct": 29.8238,
+          "avg_months_2plus": 0.62
+        },
+        {
+          "months_delayed_1plus": 2,
+          "client_count": 1899,
+          "share_of_portfolio_pct": 6.33,
+          "default_count": 736,
+          "default_rate_pct": 38.7572,
+          "avg_months_2plus": 1.59
+        }
+      ]
+    },
+    {
+      "query_id": "C09",
+      "suite": "credit",
+      "title": "Age Bracket x Credit Limit Tier Default Matrix",
+      "status": "PASS",
+      "row_count": 13,
+      "column_count": 5,
+      "columns": [
+        "age_bracket",
+        "limit_tier",
+        "client_count",
+        "default_rate_pct",
+        "risk_rank"
+      ],
+      "elapsed_ms": 22.3,
+      "output_csv": "reports\\sql_outputs\\C09_credit.csv",
+      "sample_rows": [
+        {
+          "age_bracket": "3. 35-44",
+          "limit_tier": "Low (< 50k)",
+          "client_count": 939,
+          "default_rate_pct": 38.9776,
+          "risk_rank": 1
+        },
+        {
+          "age_bracket": "4. 45-54",
+          "limit_tier": "Low (< 50k)",
+          "client_count": 668,
+          "default_rate_pct": 38.1737,
+          "risk_rank": 2
+        },
+        {
+          "age_bracket": "1. 18-24",
+          "limit_tier": "Low (< 50k)",
+          "client_count": 1132,
+          "default_rate_pct": 34.1873,
+          "risk_rank": 3
+        }
+      ]
+    },
+    {
+      "query_id": "C10",
+      "suite": "credit",
+      "title": "Demographic Code Audit and Exploratory Fairness Slice",
+      "status": "PASS",
+      "row_count": 13,
+      "column_count": 4,
+      "columns": [
+        "attribute",
+        "category",
+        "client_count",
+        "default_rate_pct"
+      ],
+      "elapsed_ms": 68.5,
+      "output_csv": "reports\\sql_outputs\\C10_credit.csv",
+      "sample_rows": [
+        {
+          "attribute": "EDUCATION",
+          "category": "0 (Undocumented)",
+          "client_count": 14,
+          "default_rate_pct": 0.0
+        },
+        {
+          "attribute": "EDUCATION",
+          "category": "1 (Graduate School)",
+          "client_count": 10585,
+          "default_rate_pct": 19.2348
+        },
+        {
+          "attribute": "EDUCATION",
+          "category": "2 (University)",
+          "client_count": 14030,
+          "default_rate_pct": 23.7349
+        }
+      ]
+    },
+    {
+      "query_id": "C11",
+      "suite": "credit",
+      "title": "Top 3 Highest-Exposure Defaulted Clients per Limit Tier",
+      "status": "PASS",
+      "row_count": 9,
+      "column_count": 8,
+      "columns": [
+        "limit_tier",
+        "rn",
+        "client_id",
+        "limit_bal",
+        "bill_amt1",
+        "pay_0",
+        "pay_2",
+        "pay_3"
+      ],
+      "elapsed_ms": 18.2,
+      "output_csv": "reports\\sql_outputs\\C11_credit.csv",
+      "sample_rows": [
+        {
+          "limit_tier": "High (>= 200k)",
+          "rn": 1,
+          "client_id": 27499,
+          "limit_bal": 500000.0,
+          "bill_amt1": 613860.0,
+          "pay_0": 2,
+          "pay_2": 0,
+          "pay_3": 0
+        },
+        {
+          "limit_tier": "High (>= 200k)",
+          "rn": 2,
+          "client_id": 14554,
+          "limit_bal": 450000.0,
+          "bill_amt1": 610723.0,
+          "pay_0": 0,
+          "pay_2": 0,
+          "pay_3": 0
+        },
+        {
+          "limit_tier": "High (>= 200k)",
+          "rn": 3,
+          "client_id": 28625,
+          "limit_bal": 340000.0,
+          "bill_amt1": 589654.0,
+          "pay_0": 5,
+          "pay_2": 4,
+          "pay_3": 4
+        }
+      ]
+    },
+    {
+      "query_id": "C12",
+      "suite": "credit",
+      "title": "6-Month Bill Growth and Average Payment Coverage Summary",
+      "status": "PASS",
+      "row_count": 2,
+      "column_count": 6,
+      "columns": [
+        "outcome_class",
+        "client_count",
+        "avg_bill_change_sep_vs_apr",
+        "avg_6m_pay_to_bill_ratio",
+        "avg_worst_pay_status_6m",
+        "avg_limit_bal_ntd"
+      ],
+      "elapsed_ms": 122.0,
+      "output_csv": "reports\\sql_outputs\\C12_credit.csv",
+      "sample_rows": [
+        {
+          "outcome_class": "Non-Default",
+          "client_count": 23364,
+          "avg_bill_change_sep_vs_apr": 12951.96,
+          "avg_6m_pay_to_bill_ratio": 0.5268,
+          "avg_worst_pay_status_6m": 0.2,
+          "avg_limit_bal_ntd": 178099.73
+        },
+        {
+          "outcome_class": "Default",
+          "client_count": 6636,
+          "avg_bill_change_sep_vs_apr": 10237.73,
+          "avg_6m_pay_to_bill_ratio": 0.341,
+          "avg_worst_pay_status_6m": 1.27,
+          "avg_limit_bal_ntd": 130109.66
+        }
+      ]
+    }
+  ]
+}
